@@ -1,10 +1,15 @@
-from odoo import _, fields, models
-from odoo.exceptions import AccessError
+from collections import defaultdict
+
+from odoo import api, fields, models
 from odoo.tools import float_compare, float_round
 
 
 class ProductProduct(models.Model):
     _inherit = 'product.product'
+
+    last_purchase_price = fields.Float(
+        string="Last Purchase Price", digits='Product Price',
+        company_dependent=True, readonly=True, copy=False)
 
     def _get_last_purchase_line(self, company):
         self.ensure_one()
@@ -23,7 +28,7 @@ class ProductProduct(models.Model):
         ], order='date_approve desc nulls last, id desc', limit=1)
         return order.order_line.filtered(is_priced)[-1:]
 
-    def _get_last_purchase_cost(self, line):
+    def _get_last_purchase_price(self, line):
         order = line.order_id
         company = order.company_id
         price = order.currency_id._convert(
@@ -32,57 +37,41 @@ class ProductProduct(models.Model):
             round=False)
         return float_round(price, precision_digits=self.env['decimal.precision'].precision_get('Product Price'))
 
-    def _update_cost_from_last_purchase(self, company):
+    def _update_last_purchase_price(self, company):
         precision = self.env['decimal.precision'].precision_get('Product Price')
-        changed = {}
-        recalculated = 0
         for product in self.sudo().with_company(company):
-            if product.cost_method != 'standard':
-                continue
             line = product._get_last_purchase_line(company)
-            if not line:
-                continue
-            recalculated += 1
-            old_cost = product.standard_price
-            cost = product._get_last_purchase_cost(line)
-            if float_compare(cost, old_cost, precision_digits=precision):
-                product.standard_price = cost
-                changed[product] = (old_cost, cost)
-        return changed, recalculated
+            price = product._get_last_purchase_price(line) if line else 0.0
+            if float_compare(price, product.last_purchase_price, precision_digits=precision):
+                product.last_purchase_price = price
 
-    def action_recalculate_last_purchase_cost(self):
-        if not self.env.user.has_group('stock.group_stock_manager'):
-            raise AccessError(_("Only inventory administrators can recalculate the cost of products."))
-        changed, recalculated = self._update_cost_from_last_purchase(self.env.company)
-
-        if len(changed) == 1:
-            product, (old_cost, new_cost) = next(iter(changed.items()))
-            message = _("%(product)s: cost changed from %(old)s to %(new)s.",
-                        product=product.display_name, old=old_cost, new=new_cost)
-        else:
-            message = _("Cost changed for %(count)s product(s).", count=len(changed))
-        unchanged = recalculated - len(changed)
-        if unchanged:
-            message += ' ' + _("%(count)s product(s) already had the right cost.", count=unchanged)
-        skipped = len(self) - recalculated
-        if skipped:
-            message += ' ' + _("%(count)s product(s) have no confirmed purchase order (or do not use the "
-                               "Standard cost method) and keep their cost.", count=skipped)
-        return {
-            'type': 'ir.actions.client',
-            'tag': 'display_notification',
-            'params': {
-                'title': _("Recalculate Cost"),
-                'message': message,
-                'type': 'success' if changed else 'info',
-                'sticky': False,
-                'next': {'type': 'ir.actions.client', 'tag': 'soft_reload'},
-            },
-        }
+    @api.model
+    def _init_last_purchase_price(self):
+        products_by_company = defaultdict(lambda: self.env['product.product'])
+        for company, product in self.env['purchase.order.line'].sudo()._read_group(
+                [('order_id.state', '=', 'purchase'), ('product_id', '!=', False)],
+                ['company_id', 'product_id']):
+            products_by_company[company] |= product
+        for company, products in products_by_company.items():
+            products._update_last_purchase_price(company)
 
 
 class ProductTemplate(models.Model):
     _inherit = 'product.template'
 
-    def action_recalculate_last_purchase_cost(self):
-        return self.product_variant_ids.action_recalculate_last_purchase_cost()
+    last_purchase_price = fields.Float(
+        string="Last Purchase Price", digits='Product Price',
+        compute='_compute_last_purchase_price')
+
+    @api.depends_context('company')
+    @api.depends('product_variant_ids.last_purchase_price')
+    def _compute_last_purchase_price(self):
+        self._compute_template_field_from_variant_field('last_purchase_price', default=0.0)
+
+    def get_product_info_pos(self, price, quantity, pos_config_id, product_variant_id=False):
+        res = super().get_product_info_pos(price, quantity, pos_config_id, product_variant_id)
+        config = self.env['pos.config'].browse(pos_config_id)
+        product = self.env['product.product'].browse(product_variant_id) if product_variant_id \
+            else self.product_variant_id
+        res['last_purchase_price'] = product.with_company(config.company_id).last_purchase_price
+        return res

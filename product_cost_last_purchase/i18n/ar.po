@@ -17,43 +17,14 @@ msgstr ""
 "Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
 
 #. module: product_cost_last_purchase
-#. odoo-python
-#: code:addons/product_cost_last_purchase/models/product_product.py:0
-msgid "%(count)s product(s) already had the right cost."
-msgstr "%(count)s منتج تكلفته صحيحة بالفعل."
+#: model:ir.model.fields,field_description:product_cost_last_purchase.field_product_product__last_purchase_price
+#: model:ir.model.fields,field_description:product_cost_last_purchase.field_product_template__last_purchase_price
+#: model:ir.model.fields,field_description:product_cost_last_purchase.field_purchase_order_line__product_last_purchase_price
+msgid "Last Purchase Price"
+msgstr "آخر سعر شراء"
 
 #. module: product_cost_last_purchase
-#. odoo-python
-#: code:addons/product_cost_last_purchase/models/product_product.py:0
-msgid ""
-"%(count)s product(s) have no confirmed purchase order (or do not use the "
-"Standard cost method) and keep their cost."
-msgstr ""
-"%(count)s منتج ليس له أمر شراء مؤكد (أو لا يستخدم طريقة التكلفة القياسية "
-"Standard) واحتفظ بتكلفته."
-
-#. module: product_cost_last_purchase
-#. odoo-python
-#: code:addons/product_cost_last_purchase/models/product_product.py:0
-msgid "%(product)s: cost changed from %(old)s to %(new)s."
-msgstr "%(product)s: تم تغيير التكلفة من %(old)s إلى %(new)s."
-
-#. module: product_cost_last_purchase
-#. odoo-python
-#: code:addons/product_cost_last_purchase/models/product_product.py:0
-msgid "Cost changed for %(count)s product(s)."
-msgstr "تم تغيير التكلفة لـ %(count)s منتج."
-
-#. module: product_cost_last_purchase
-#. odoo-python
-#: code:addons/product_cost_last_purchase/models/product_product.py:0
-msgid "Only inventory administrators can recalculate the cost of products."
-msgstr "إعادة حساب تكلفة المنتجات متاحة لمسؤولي المخزون فقط."
-
-#. module: product_cost_last_purchase
-#. odoo-python
-#: model:ir.actions.server,name:product_cost_last_purchase.action_product_product_recalculate_cost
-#: model:ir.actions.server,name:product_cost_last_purchase.action_product_template_recalculate_cost
-#: code:addons/product_cost_last_purchase/models/product_product.py:0
-msgid "Recalculate Cost"
-msgstr "إعادة حساب التكلفة"
+#. odoo-javascript
+#: code:addons/product_cost_last_purchase/static/src/app/components/popups/product_info_popup/product_info_popup.xml:0
+msgid "Last Purchase Price:"
+msgstr "آخر سعر شراء:"
