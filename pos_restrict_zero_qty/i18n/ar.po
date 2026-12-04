@@ -1,0 +1,96 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# * pos_restrict_zero_qty
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
+"&& n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: pos_restrict_zero_qty
+#: model:ir.model.fields,field_description:pos_restrict_zero_qty.field_pos_config__restrict_zero_qty
+#: model:ir.model.fields,field_description:pos_restrict_zero_qty.field_res_config_settings__pos_restrict_zero_qty
+#: model_terms:ir.ui.view,arch_db:pos_restrict_zero_qty.res_config_settings_view_form
+msgid "Restrict Zero Quantity"
+msgstr "منع بيع الكميات الصفرية"
+
+#. module: pos_restrict_zero_qty
+#: model:ir.model.fields,help:pos_restrict_zero_qty.field_pos_config__restrict_zero_qty
+msgid ""
+"Mark storable products with no stock as 'Out of Stock' in the POS and "
+"prevent selling more than the quantity available in the POS source location."
+msgstr ""
+"إظهار المنتجات المخزنية التي لا يوجد لها رصيد كـ 'غير متوفر' في نقطة البيع "
+"ومنع بيع كمية أكبر من المتاحة في موقع المخزون الخاص بنقطة البيع."
+
+#. module: pos_restrict_zero_qty
+#: model_terms:ir.ui.view,arch_db:pos_restrict_zero_qty.res_config_settings_view_form
+msgid ""
+"Show products with no stock as 'Out of Stock' and prevent selling more than "
+"the available quantity."
+msgstr ""
+"إظهار المنتجات التي لا يوجد لها رصيد كـ 'غير متوفر' ومنع بيع كمية أكبر من "
+"الكمية المتاحة."
+
+#. module: pos_restrict_zero_qty
+#. odoo-javascript
+#: code:addons/pos_restrict_zero_qty/static/src/app/components/product_card/product_card.xml:0
+#: code:addons/pos_restrict_zero_qty/static/src/app/services/pos_store_patch.js:0
+#: code:addons/pos_restrict_zero_qty/static/src/app/models/pos_order_line_patch.js:0
+msgid "Out of Stock"
+msgstr "غير متوفر"
+
+#. module: pos_restrict_zero_qty
+#. odoo-javascript
+#: code:addons/pos_restrict_zero_qty/static/src/app/services/pos_store_patch.js:0
+#: code:addons/pos_restrict_zero_qty/static/src/app/models/pos_order_line_patch.js:0
+msgid "Not enough stock"
+msgstr "الكمية غير كافية"
+
+#. module: pos_restrict_zero_qty
+#. odoo-javascript
+#: code:addons/pos_restrict_zero_qty/static/src/app/services/pos_store_patch.js:0
+#: code:addons/pos_restrict_zero_qty/static/src/app/models/pos_order_line_patch.js:0
+msgid "%s is out of stock and cannot be sold."
+msgstr "المنتج %s غير متوفر في المخزون ولا يمكن بيعه."
+
+#. module: pos_restrict_zero_qty
+#. odoo-javascript
+#: code:addons/pos_restrict_zero_qty/static/src/app/services/pos_store_patch.js:0
+msgid ""
+"Only %(available)s of %(product)s left in stock (%(ordered)s already on this "
+"order)."
+msgstr ""
+"المتاح من %(product)s في المخزون %(available)s فقط (يوجد %(ordered)s بالفعل "
+"في هذا الطلب)."
+
+#. module: pos_restrict_zero_qty
+#. odoo-javascript
+#: code:addons/pos_restrict_zero_qty/static/src/app/services/pos_store_patch.js:0
+#: code:addons/pos_restrict_zero_qty/static/src/app/models/pos_order_line_patch.js:0
+msgid "Only %(available)s of %(product)s left in stock."
+msgstr "المتاح من %(product)s في المخزون %(available)s فقط."
+
+#. module: pos_restrict_zero_qty
+#. odoo-javascript
+#: code:addons/pos_restrict_zero_qty/static/src/app/services/pos_store_patch.js:0
+msgid "• %s: out of stock"
+msgstr "• %s: غير متوفر"
+
+#. module: pos_restrict_zero_qty
+#. odoo-javascript
+#: code:addons/pos_restrict_zero_qty/static/src/app/services/pos_store_patch.js:0
+msgid "• %(product)s: %(ordered)s ordered, only %(available)s available"
+msgstr "• %(product)s: المطلوب %(ordered)s والمتاح %(available)s فقط"
+
+#. module: pos_restrict_zero_qty
+#. odoo-javascript
+#: code:addons/pos_restrict_zero_qty/static/src/app/services/pos_store_patch.js:0
+msgid "Remove these products or lower their quantity before payment:"
+msgstr "احذف هذه المنتجات أو قلل الكمية قبل الدفع:"

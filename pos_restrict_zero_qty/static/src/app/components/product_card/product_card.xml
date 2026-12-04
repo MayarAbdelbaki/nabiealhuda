@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="pos_restrict_zero_qty.ProductCard" t-inherit="point_of_sale.ProductCard" t-inherit-mode="extension">
+        <xpath expr="//article" position="inside">
+            <t t-if="isZeroQtyOutOfStock">
+                <div class="o_zero_qty_overlay position-absolute top-0 start-0 w-100 h-100 rounded-3"/>
+                <span class="o_zero_qty_badge badge text-bg-danger position-absolute top-0 start-0 m-1">Out of Stock</span>
+            </t>
+        </xpath>
+    </t>
+</templates>

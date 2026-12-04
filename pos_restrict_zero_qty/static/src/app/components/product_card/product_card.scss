@@ -1,0 +1,21 @@
+// Out-of-stock product cards: greyed out, with a red badge in the top corner.
+// The overlay ignores pointer events so a click still reaches the card and
+// shows the "out of stock" message instead of silently doing nothing.
+.product:has(.o_zero_qty_badge) {
+    .product-img img,
+    .product-name {
+        opacity: 0.45;
+    }
+}
+
+.o_zero_qty_overlay {
+    background-color: rgba(255, 255, 255, 0.35);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.o_zero_qty_badge {
+    z-index: 2;
+    font-size: 0.75rem;
+    pointer-events: none;
+}

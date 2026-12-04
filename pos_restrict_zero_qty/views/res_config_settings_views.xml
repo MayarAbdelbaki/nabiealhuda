@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.pos_restrict_zero_qty</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="point_of_sale.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@id='pos_inventory_section']" position="inside">
+                <setting id="pos_restrict_zero_qty" string="Restrict Zero Quantity"
+                         help="Show products with no stock as 'Out of Stock' and prevent selling more than the available quantity.">
+                    <field name="pos_restrict_zero_qty"/>
+                </setting>
+            </xpath>
+        </field>
+    </record>
+</odoo>
