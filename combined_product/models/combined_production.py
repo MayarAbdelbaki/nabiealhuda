@@ -204,9 +204,6 @@ class CombinedProductProduction(models.Model):
         self.ensure_one()
         if self.state != 'draft':
             raise UserError(self.env._("%s is not a draft manufacturing order.", self.name))
-        if not self.product_id.is_storable:
-            raise UserError(self.env._(
-                "The combined product %s must track its inventory.", self.product_id.display_name))
         if not self.line_ids:
             raise UserError(self.env._(
                 "Add the components of %s before manufacturing it.", self.product_id.display_name))
@@ -245,6 +242,8 @@ class CombinedProductProduction(models.Model):
         self.ensure_one()
         if self.state != 'done':
             raise UserError(self.env._("Only done manufacturing orders can be unbuilt."))
+        if not self.product_id.is_storable:
+            return
         available = self.product_id.with_context(location=self.location_id.id).qty_available
         if self.product_uom_id.compare(self.product_qty, available) > 0:
             raise UserError(self.env._(

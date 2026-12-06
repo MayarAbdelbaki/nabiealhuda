@@ -465,12 +465,6 @@ msgid "Stock Moves Count"
 msgstr "عدد حركات المخزون"
 
 #. module: combined_product
-#. odoo-python
-#: code:addons/combined_product/models/combined_production.py:0
-msgid "The combined product %s must track its inventory."
-msgstr "يجب تفعيل تتبع المخزون للمنتج المجمع %s."
-
-#. module: combined_product
 #: model:ir.model.fields,help:combined_product.field_combined_product_production__location_id
 msgid ""
 "The components are taken from this location and the combined product is "

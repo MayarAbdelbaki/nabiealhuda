@@ -13,7 +13,7 @@ class CombinedProductRecipe(models.Model):
     product_tmpl_id = fields.Many2one(
         'product.template', string="Combined Product", required=True, index=True,
         ondelete='cascade', check_company=True,
-        domain="[('is_storable', '=', True)]")
+        domain="[('type', '=', 'consu')]")
     product_id = fields.Many2one(
         'product.product', string="Variant", index=True, ondelete='cascade', check_company=True,
         domain="[('product_tmpl_id', '=', product_tmpl_id)]",
