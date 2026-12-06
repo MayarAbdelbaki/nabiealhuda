@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_combined_product_production_form" model="ir.ui.view">
+        <field name="name">combined.product.production.form</field>
+        <field name="model">combined.product.production</field>
+        <field name="arch" type="xml">
+            <form string="Manufacturing Order">
+                <header>
+                    <button name="action_produce" string="Manufacture" type="object"
+                            class="btn-primary" invisible="state != 'draft'"
+                            confirm="The components will be deducted from stock and the combined product added to it. Continue?"/>
+                    <button name="action_unbuild" string="Unbuild" type="object"
+                            invisible="state != 'done'"
+                            confirm="The components will be returned to stock and the combined product removed from it. Continue?"/>
+                    <button name="action_cancel" string="Cancel" type="object"
+                            invisible="state != 'draft'"/>
+                    <button name="action_draft" string="Set to Draft" type="object"
+                            invisible="state != 'cancel' or move_count"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_stock_moves" type="object" class="oe_stat_button"
+                                icon="fa-exchange" invisible="not move_count">
+                            <field name="move_count" string="Stock Moves" widget="statinfo"/>
+                        </button>
+                    </div>
+                    <div class="alert alert-warning mb-3" role="alert"
+                         invisible="state != 'draft' or not has_shortage">
+                        Some components are not available in the needed quantity in this location.
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="product_id" readonly="state != 'draft'"
+                                   options="{'no_create': True}"/>
+                            <label for="product_qty"/>
+                            <div class="o_row">
+                                <field name="product_qty" readonly="state != 'draft'"/>
+                                <field name="product_uom_id" nolabel="1"/>
+                            </div>
+                            <field name="recipe_id" readonly="state != 'draft'"
+                                   options="{'no_create': True}"/>
+                        </group>
+                        <group>
+                            <field name="location_id" readonly="state != 'draft'"
+                                   options="{'no_create': True}"
+                                   groups="stock.group_stock_multi_locations"/>
+                            <field name="date" readonly="1"/>
+                            <field name="cost" readonly="1"/>
+                            <field name="company_id" readonly="state != 'draft'"
+                                   groups="base.group_multi_company" options="{'no_create': True}"/>
+                            <field name="has_shortage" invisible="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Components" name="components">
+                            <field name="line_ids" readonly="state != 'draft'">
+                                <list editable="bottom" decoration-danger="has_shortage">
+                                    <field name="company_id" column_invisible="1"/>
+                                    <field name="state" column_invisible="1"/>
+                                    <field name="has_shortage" column_invisible="1"/>
+                                    <field name="product_id" options="{'no_create': True}"/>
+                                    <field name="quantity_per_unit" optional="show"/>
+                                    <field name="quantity"/>
+                                    <field name="available_qty" column_invisible="parent.state != 'draft'"/>
+                                    <field name="product_uom_id"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Notes" name="notes">
+                            <field name="note" placeholder="Notes..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_combined_product_production_list" model="ir.ui.view">
+        <field name="name">combined.product.production.list</field>
+        <field name="model">combined.product.production</field>
+        <field name="arch" type="xml">
+            <list string="Manufacturing Orders"
+                  decoration-muted="state == 'cancel'" decoration-info="state == 'draft'">
+                <field name="name"/>
+                <field name="date"/>
+                <field name="product_id"/>
+                <field name="product_qty" sum="Total"/>
+                <field name="product_uom_id" optional="show"/>
+                <field name="location_id" optional="hide" groups="stock.group_stock_multi_locations"/>
+                <field name="cost" optional="hide" sum="Total"/>
+                <field name="company_id" optional="show" groups="base.group_multi_company"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'done'" decoration-info="state == 'draft'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_combined_product_production_search" model="ir.ui.view">
+        <field name="name">combined.product.production.search</field>
+        <field name="model">combined.product.production</field>
+        <field name="arch" type="xml">
+            <search string="Manufacturing Orders">
+                <field name="name"/>
+                <field name="product_id"/>
+                <field name="line_ids" string="Component" filter_domain="[('line_ids.product_id', 'ilike', self)]"/>
+                <filter string="Draft" name="draft" domain="[('state', '=', 'draft')]"/>
+                <filter string="Done" name="done" domain="[('state', '=', 'done')]"/>
+                <filter string="Cancelled" name="cancel" domain="[('state', '=', 'cancel')]"/>
+                <separator/>
+                <filter string="Date" name="filter_date" date="date"/>
+                <group>
+                    <filter string="Combined Product" name="groupby_product" context="{'group_by': 'product_id'}"/>
+                    <filter string="Status" name="groupby_state" context="{'group_by': 'state'}"/>
+                    <filter string="Date" name="groupby_date" context="{'group_by': 'date'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_combined_product_production" model="ir.actions.act_window">
+        <field name="name">Manufacturing Orders</field>
+        <field name="res_model">combined.product.production</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_combined_product_production_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Manufacture a combined product
+            </p>
+            <p>
+                Choose the combined product and the quantity: its components are deducted from stock and the combined product is added to stock.
+            </p>
+        </field>
+    </record>
+
+</odoo>

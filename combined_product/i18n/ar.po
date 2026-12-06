@@ -1,0 +1,570 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* combined_product
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-06 00:00+0000\n"
+"PO-Revision-Date: 2026-12-06 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
+
+#. module: combined_product
+#. odoo-python
+#: code:addons/combined_product/models/combined_production.py:0
+msgid "%(quantity)s %(unit)s of %(product)s manufactured."
+msgstr "تم تصنيع %(quantity)s %(unit)s من %(product)s."
+
+#. module: combined_product
+#. odoo-python
+#: code:addons/combined_product/models/stock_move.py:0
+msgid "%(value)s for %(quantity)s %(unit)s from %(production)s"
+msgstr "%(value)s مقابل %(quantity)s %(unit)s من %(production)s"
+
+#. module: combined_product
+#. odoo-python
+#: code:addons/combined_product/models/combined_production.py:0
+msgid "%s is not a draft manufacturing order."
+msgstr "%s ليس أمر تصنيع في حالة مسودة."
+
+#. module: combined_product
+#. odoo-python
+#: code:addons/combined_product/models/combined_production.py:0
+msgid "- %(product)s: needed %(needed)s %(unit)s, available %(available)s"
+msgstr "- %(product)s: المطلوب %(needed)s %(unit)s، المتاح %(available)s"
+
+#. module: combined_product
+#. odoo-python
+#: code:addons/combined_product/models/combined_production.py:0
+#: code:addons/combined_product/models/combined_recipe.py:0
+msgid "A combined product cannot be one of its own components (%s)."
+msgstr "لا يمكن أن يكون المنتج المجمع أحد مكوناته (%s)."
+
+#. module: combined_product
+#: model_terms:ir.actions.act_window,help:combined_product.action_combined_product_template
+msgid ""
+"A product becomes a combined product once you create a recipe for it in "
+"the Recipes menu."
+msgstr "يصبح المنتج منتجًا مجمعًا بمجرد إنشاء تركيبة له من قائمة التركيبات."
+
+#. module: combined_product
+#. odoo-python
+#: code:addons/combined_product/models/combined_production.py:0
+msgid "Add the components of %s before manufacturing it."
+msgstr "أضف مكونات %s قبل تصنيعه."
+
+#. module: combined_product
+#: model_terms:ir.ui.view,arch_db:combined_product.view_combined_product_recipe_form
+#: model_terms:ir.ui.view,arch_db:combined_product.view_combined_product_recipe_list
+msgid "All variants"
+msgstr "كل المتغيرات"
+
+#. module: combined_product
+#: model:ir.model.fields,field_description:combined_product.field_combined_product_production_line__available_qty
+msgid "Available"
+msgstr "المتاح"
+
+#. module: combined_product
+#: model_terms:ir.ui.view,arch_db:combined_product.view_combined_product_production_form
+msgid "Cancel"
+msgstr "إلغاء"
+
+#. module: combined_product
+#: model:ir.model.fields.selection,name:combined_product.selection__combined_product_production__state__cancel
+#: model_terms:ir.ui.view,arch_db:combined_product.view_combined_product_production_search
+msgid "Cancelled"
+msgstr "ملغي"
+
+#. module: combined_product
+#: model_terms:ir.actions.act_window,help:combined_product.action_combined_product_recipe
+msgid "Choose the combined product and the products it is made of."
+msgstr "اختر المنتج المجمع والمنتجات التي يتكون منها."
+
+#. module: combined_product
+#: model_terms:ir.actions.act_window,help:combined_product.action_combined_product_production
+msgid ""
+"Choose the combined product and the quantity: its components are deducted "
+"from stock and the combined product is added to stock."
+msgstr "اختر المنتج المجمع والكمية: سيتم خصم مكوناته من المخزون وإضافة المنتج المجمع إلى المخزون."
+
+#. module: combined_product
+#: model:ir.model.fields,field_description:combined_product.field_combined_product_production__product_id
+#: model:ir.model.fields,field_description:combined_product.field_combined_product_recipe__product_tmpl_id
+#: model:ir.ui.menu,name:combined_product.menu_combined_product_root
+#: model_terms:ir.ui.view,arch_db:combined_product.view_combined_product_production_search
+#: model_terms:ir.ui.view,arch_db:combined_product.view_combined_product_recipe_search
+msgid "Combined Product"
+msgstr "منتج مجمع"
+
+#. module: combined_product
+#: model:ir.model,name:combined_product.model_combined_product_production
+#: model:ir.model.fields,field_description:combined_product.field_stock_move__combined_production_id
+msgid "Combined Product Manufacturing"
+msgstr "تصنيع منتج مجمع"
+
+#. module: combined_product
+#: model:ir.model,name:combined_product.model_combined_product_production_line
+msgid "Combined Product Manufacturing Component"
+msgstr "مكون تصنيع منتج مجمع"
+
+#. module: combined_product
+#: model:ir.model,name:combined_product.model_combined_product_recipe
+#: model_terms:ir.ui.view,arch_db:combined_product.view_combined_product_recipe_form
+msgid "Combined Product Recipe"
+msgstr "تركيبة منتج مجمع"
+
+#. module: combined_product
+#: model:ir.model,name:combined_product.model_combined_product_recipe_line
+msgid "Combined Product Recipe Component"
+msgstr "مكون تركيبة منتج مجمع"
+
+#. module: combined_product
+#: model:ir.model.fields,field_description:combined_product.field_product_product__combined_recipe_ids
+#: model:ir.model.fields,field_description:combined_product.field_product_template__combined_recipe_ids
+#: model_terms:ir.ui.view,arch_db:combined_product.view_combined_product_recipe_list
+#: model_terms:ir.ui.view,arch_db:combined_product.view_combined_product_recipe_search
+msgid "Combined Product Recipes"
+msgstr "تركيبات المنتجات المجمعة"
+
+#. module: combined_product
+#: model:ir.actions.act_window,name:combined_product.action_combined_product_template
+#: model:ir.ui.menu,name:combined_product.menu_combined_product_template
+msgid "Combined Products"
+msgstr "المنتجات المجمعة"
+
+#. module: combined_product
+#: model:ir.model.fields,field_description:combined_product.field_combined_product_production__company_id
+#: model:ir.model.fields,field_description:combined_product.field_combined_product_production_line__company_id
+#: model:ir.model.fields,field_description:combined_product.field_combined_product_recipe__company_id
+#: model:ir.model.fields,field_description:combined_product.field_combined_product_recipe_line__company_id
+msgid "Company"
+msgstr "الشركة"
+
+#. module: combined_product
+#: model:ir.model.fields,field_description:combined_product.field_combined_product_production_line__product_id
+#: model:ir.model.fields,field_description:combined_product.field_combined_product_recipe_line__product_id
+#: model_terms:ir.ui.view,arch_db:combined_product.view_combined_product_production_search
+#: model_terms:ir.ui.view,arch_db:combined_product.view_combined_product_recipe_search
+msgid "Component"
+msgstr "المكون"
+
+#. module: combined_product
+#: model:ir.model.fields,field_description:combined_product.field_combined_product_production__line_ids
+#: model:ir.model.fields,field_description:combined_product.field_combined_product_recipe__line_ids
+#: model_terms:ir.ui.view,arch_db:combined_product.product_template_form_view_combined
+#: model_terms:ir.ui.view,arch_db:combined_product.view_combined_product_production_form
+#: model_terms:ir.ui.view,arch_db:combined_product.view_combined_product_recipe_form
+msgid "Components"
+msgstr "المكونات"
+
+#. module: combined_product
+#: model:ir.model.fields,field_description:combined_product.field_combined_product_recipe__cost
+msgid "Components Cost"
+msgstr "تكلفة المكونات"
+
+#. module: combined_product
+#: model:ir.model.fields,field_description:combined_product.field_combined_product_production__cost
+#: model:ir.model.fields,field_description:combined_product.field_combined_product_recipe_line__cost
+msgid "Cost"
+msgstr "التكلفة"
+
+#. module: combined_product
+#: model:ir.model.fields,help:combined_product.field_combined_product_recipe__cost
+msgid "Cost of the components needed for one unit, based on their current cost."
+msgstr "تكلفة المكونات اللازمة لوحدة واحدة حسب تكلفتها الحالية."
+
+#. module: combined_product
+#: model_terms:ir.actions.act_window,help:combined_product.action_combined_product_recipe
+msgid "Create a recipe for a combined product"
+msgstr "أنشئ تركيبة لمنتج مجمع"
+
+#. module: combined_product
+#: model:ir.model.fields,field_description:combined_product.field_combined_product_production__create_uid
+#: model:ir.model.fields,field_description:combined_product.field_combined_product_production_line__create_uid
+#: model:ir.model.fields,field_description:combined_product.field_combined_product_recipe__create_uid
+#: model:ir.model.fields,field_description:combined_product.field_combined_product_recipe_line__create_uid
+msgid "Created by"
+msgstr "أنشئ بواسطة"
+
+#. module: combined_product
+#: model:ir.model.fields,field_description:combined_product.field_combined_product_production__create_date
+#: model:ir.model.fields,field_description:combined_product.field_combined_product_production_line__create_date
+#: model:ir.model.fields,field_description:combined_product.field_combined_product_recipe__create_date
+#: model:ir.model.fields,field_description:combined_product.field_combined_product_recipe_line__create_date
+msgid "Created on"
+msgstr "أنشئ في"
+
+#. module: combined_product
+#: model:ir.model.fields,field_description:combined_product.field_combined_product_production__date
+#: model_terms:ir.ui.view,arch_db:combined_product.view_combined_product_production_search
+msgid "Date"
+msgstr "التاريخ"
+
+#. module: combined_product
+#: model:ir.model.fields,help:combined_product.field_combined_product_production__date
+msgid "Date on which the combined product was manufactured."
+msgstr "تاريخ تصنيع المنتج المجمع."
+
+#. module: combined_product
+#: model:ir.model.fields,field_description:combined_product.field_combined_product_production__display_name
+#: model:ir.model.fields,field_description:combined_product.field_combined_product_production_line__display_name
+#: model:ir.model.fields,field_description:combined_product.field_combined_product_recipe__display_name
+#: model:ir.model.fields,field_description:combined_product.field_combined_product_recipe_line__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+
+#. module: combined_product
+#: model:ir.model.fields.selection,name:combined_product.selection__combined_product_production__state__done
+#: model_terms:ir.ui.view,arch_db:combined_product.view_combined_product_production_search
+msgid "Done"
+msgstr "تم التصنيع"
+
+#. module: combined_product
+#: model:ir.model.fields.selection,name:combined_product.selection__combined_product_production__state__draft
+#: model_terms:ir.ui.view,arch_db:combined_product.view_combined_product_production_search
+msgid "Draft"
+msgstr "مسودة"
+
+#. module: combined_product
+#: model:ir.model.fields,field_description:combined_product.field_combined_product_production__has_shortage
+#: model:ir.model.fields,field_description:combined_product.field_combined_product_production_line__has_shortage
+msgid "Has Shortage"
+msgstr "يوجد نقص"
+
+#. module: combined_product
+#: model:ir.model.fields,field_description:combined_product.field_combined_product_production__id
+#: model:ir.model.fields,field_description:combined_product.field_combined_product_production_line__id
+#: model:ir.model.fields,field_description:combined_product.field_combined_product_recipe__id
+#: model:ir.model.fields,field_description:combined_product.field_combined_product_recipe_line__id
+msgid "ID"
+msgstr "المُعرف"
+
+#. module: combined_product
+#: model:ir.model.fields,field_description:combined_product.field_product_product__is_combined_product
+#: model:ir.model.fields,field_description:combined_product.field_product_template__is_combined_product
+msgid "Is a Combined Product"
+msgstr "منتج مجمع"
+
+#. module: combined_product
+#: model:ir.model.fields,field_description:combined_product.field_combined_product_production__write_uid
+#: model:ir.model.fields,field_description:combined_product.field_combined_product_production_line__write_uid
+#: model:ir.model.fields,field_description:combined_product.field_combined_product_recipe__write_uid
+#: model:ir.model.fields,field_description:combined_product.field_combined_product_recipe_line__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: combined_product
+#: model:ir.model.fields,field_description:combined_product.field_combined_product_production__write_date
+#: model:ir.model.fields,field_description:combined_product.field_combined_product_production_line__write_date
+#: model:ir.model.fields,field_description:combined_product.field_combined_product_recipe__write_date
+#: model:ir.model.fields,field_description:combined_product.field_combined_product_recipe_line__write_date
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: combined_product
+#: model:ir.model.fields,help:combined_product.field_combined_product_recipe__product_id
+msgid "Leave empty to use this recipe for all the variants of the product."
+msgstr "اتركه فارغًا لاستخدام هذه التركيبة لكل متغيرات المنتج."
+
+#. module: combined_product
+#: model:ir.model.fields,field_description:combined_product.field_combined_product_production__location_id
+msgid "Location"
+msgstr "الموقع"
+
+#. module: combined_product
+#. odoo-python
+#: code:addons/combined_product/models/combined_production.py:0
+#: model_terms:ir.ui.view,arch_db:combined_product.product_template_form_view_combined
+#: model_terms:ir.ui.view,arch_db:combined_product.view_combined_product_production_form
+#: model_terms:ir.ui.view,arch_db:combined_product.view_combined_product_recipe_form
+msgid "Manufacture"
+msgstr "تصنيع"
+
+#. module: combined_product
+#: model_terms:ir.actions.act_window,help:combined_product.action_combined_product_production
+msgid "Manufacture a combined product"
+msgstr "صنّع منتجًا مجمعًا"
+
+#. module: combined_product
+#: model:ir.model.fields,field_description:combined_product.field_combined_product_production_line__production_id
+#: model_terms:ir.ui.view,arch_db:combined_product.view_combined_product_production_form
+msgid "Manufacturing Order"
+msgstr "أمر التصنيع"
+
+#. module: combined_product
+#: model:ir.actions.act_window,name:combined_product.action_combined_product_production
+#: model:ir.ui.menu,name:combined_product.menu_combined_product_production
+#: model_terms:ir.ui.view,arch_db:combined_product.view_combined_product_production_list
+#: model_terms:ir.ui.view,arch_db:combined_product.view_combined_product_production_search
+msgid "Manufacturing Orders"
+msgstr "أوامر التصنيع"
+
+#. module: combined_product
+#. odoo-python
+#: code:addons/combined_product/models/combined_production.py:0
+msgid "New"
+msgstr "جديد"
+
+#. module: combined_product
+#. odoo-python
+#: code:addons/combined_product/models/combined_production.py:0
+msgid "No production location is defined for the company %s."
+msgstr "لا يوجد موقع إنتاج محدد للشركة %s."
+
+#. module: combined_product
+#: model_terms:ir.actions.act_window,help:combined_product.action_combined_product_template
+msgid "No combined product yet"
+msgstr "لا توجد منتجات مجمعة بعد"
+
+#. module: combined_product
+#. odoo-python
+#: code:addons/combined_product/models/combined_production.py:0
+msgid ""
+"Not enough %(product)s in %(location)s to unbuild: needed %(needed)s, "
+"available %(available)s."
+msgstr ""
+"لا توجد كمية كافية من %(product)s في %(location)s لفك التصنيع: المطلوب "
+"%(needed)s، المتاح %(available)s."
+
+#. module: combined_product
+#. odoo-python
+#: code:addons/combined_product/models/combined_production.py:0
+msgid ""
+"Not enough stock in %(location)s to manufacture %(product)s:\n"
+"%(shortages)s"
+msgstr ""
+"لا يوجد مخزون كافٍ في %(location)s لتصنيع %(product)s:\n"
+"%(shortages)s"
+
+#. module: combined_product
+#: model:ir.model.fields,field_description:combined_product.field_combined_product_production__note
+#: model:ir.model.fields,field_description:combined_product.field_combined_product_recipe__note
+#: model_terms:ir.ui.view,arch_db:combined_product.view_combined_product_production_form
+#: model_terms:ir.ui.view,arch_db:combined_product.view_combined_product_recipe_form
+msgid "Notes"
+msgstr "ملاحظات"
+
+#. module: combined_product
+#: model_terms:ir.ui.view,arch_db:combined_product.view_combined_product_production_form
+#: model_terms:ir.ui.view,arch_db:combined_product.view_combined_product_recipe_form
+msgid "Notes..."
+msgstr "ملاحظات..."
+
+#. module: combined_product
+#. odoo-python
+#: code:addons/combined_product/models/combined_production.py:0
+msgid ""
+"Only cancelled manufacturing orders that did not move stock can be set back "
+"to draft."
+msgstr "يمكن إعادة أوامر التصنيع الملغاة التي لم تحرك المخزون فقط إلى مسودة."
+
+#. module: combined_product
+#. odoo-python
+#: code:addons/combined_product/models/combined_production.py:0
+msgid "Only done manufacturing orders can be unbuilt."
+msgstr "يمكن فك التصنيع لأوامر التصنيع المنتهية فقط."
+
+#. module: combined_product
+#. odoo-python
+#: code:addons/combined_product/models/combined_production.py:0
+msgid "Only draft manufacturing orders can be cancelled."
+msgstr "يمكن إلغاء أوامر التصنيع في حالة مسودة فقط."
+
+#. module: combined_product
+#: model:ir.model.fields,field_description:combined_product.field_combined_product_production__product_tmpl_id
+msgid "Product Template"
+msgstr "قالب المنتج"
+
+#. module: combined_product
+#. odoo-python
+#: code:addons/combined_product/models/combined_production.py:0
+msgid "Products tracked by lots or serial numbers are not supported: %s"
+msgstr "المنتجات التي يتم تتبعها بالدفعات أو الأرقام التسلسلية غير مدعومة: %s"
+
+#. module: combined_product
+#: model:ir.model.fields,field_description:combined_product.field_combined_product_production__product_qty
+#: model:ir.model.fields,field_description:combined_product.field_combined_product_recipe_line__product_qty
+msgid "Quantity"
+msgstr "الكمية"
+
+#. module: combined_product
+#: model:ir.model.fields,help:combined_product.field_combined_product_recipe_line__product_qty
+msgid "Quantity of this component needed for one unit of the combined product."
+msgstr "كمية هذا المكون اللازمة لوحدة واحدة من المنتج المجمع."
+
+#. module: combined_product
+#: model:ir.model.fields,field_description:combined_product.field_combined_product_production_line__quantity_per_unit
+msgid "Quantity per Unit"
+msgstr "الكمية لكل وحدة"
+
+#. module: combined_product
+#: model:ir.model.fields,field_description:combined_product.field_combined_product_production_line__quantity
+msgid "Quantity to Consume"
+msgstr "الكمية المستهلكة"
+
+#. module: combined_product
+#: model:ir.model.fields,field_description:combined_product.field_combined_product_production__recipe_id
+#: model:ir.model.fields,field_description:combined_product.field_combined_product_recipe_line__recipe_id
+msgid "Recipe"
+msgstr "التركيبة"
+
+#. module: combined_product
+#: model:ir.actions.act_window,name:combined_product.action_combined_product_recipe
+#: model:ir.model.fields,field_description:combined_product.field_product_product__combined_recipe_count
+#: model:ir.model.fields,field_description:combined_product.field_product_template__combined_recipe_count
+#: model:ir.ui.menu,name:combined_product.menu_combined_product_recipe
+msgid "Recipes"
+msgstr "التركيبات"
+
+#. module: combined_product
+#: model:ir.model.fields,field_description:combined_product.field_combined_product_production__name
+msgid "Reference"
+msgstr "المرجع"
+
+#. module: combined_product
+#: model:ir.model.fields,field_description:combined_product.field_combined_product_recipe__sequence
+#: model:ir.model.fields,field_description:combined_product.field_combined_product_recipe_line__sequence
+msgid "Sequence"
+msgstr "التسلسل"
+
+#. module: combined_product
+#: model_terms:ir.ui.view,arch_db:combined_product.view_combined_product_production_form
+msgid "Set to Draft"
+msgstr "إعادة إلى مسودة"
+
+#. module: combined_product
+#: model_terms:ir.ui.view,arch_db:combined_product.view_combined_product_production_form
+msgid "Some components are not available in the needed quantity in this location."
+msgstr "بعض المكونات غير متوفرة بالكمية المطلوبة في هذا الموقع."
+
+#. module: combined_product
+#: model:ir.model.fields,field_description:combined_product.field_combined_product_production__state
+#: model:ir.model.fields,field_description:combined_product.field_combined_product_production_line__state
+#: model_terms:ir.ui.view,arch_db:combined_product.view_combined_product_production_search
+msgid "Status"
+msgstr "الحالة"
+
+#. module: combined_product
+#. odoo-python
+#: code:addons/combined_product/models/combined_production.py:0
+#: model:ir.model.fields,field_description:combined_product.field_combined_product_production__move_ids
+#: model_terms:ir.ui.view,arch_db:combined_product.view_combined_product_production_form
+msgid "Stock Moves"
+msgstr "حركات المخزون"
+
+#. module: combined_product
+#: model:ir.model.fields,field_description:combined_product.field_combined_product_production__move_count
+msgid "Stock Moves Count"
+msgstr "عدد حركات المخزون"
+
+#. module: combined_product
+#. odoo-python
+#: code:addons/combined_product/models/combined_production.py:0
+msgid "The combined product %s must track its inventory."
+msgstr "يجب تفعيل تتبع المخزون للمنتج المجمع %s."
+
+#. module: combined_product
+#: model:ir.model.fields,help:combined_product.field_combined_product_production__location_id
+msgid ""
+"The components are taken from this location and the combined product is "
+"added to it."
+msgstr "يتم أخذ المكونات من هذا الموقع وإضافة المنتج المجمع إليه."
+
+#. module: combined_product
+#: model_terms:ir.ui.view,arch_db:combined_product.view_combined_product_production_form
+msgid ""
+"The components will be deducted from stock and the combined product added to"
+" it. Continue?"
+msgstr "سيتم خصم المكونات من المخزون وإضافة المنتج المجمع إليه. هل تريد المتابعة؟"
+
+#. module: combined_product
+#: model_terms:ir.ui.view,arch_db:combined_product.view_combined_product_production_form
+msgid ""
+"The components will be returned to stock and the combined product removed "
+"from it. Continue?"
+msgstr "سيتم إرجاع المكونات إلى المخزون وخصم المنتج المجمع منه. هل تريد المتابعة؟"
+
+#. module: combined_product
+#: model_terms:ir.ui.view,arch_db:combined_product.view_combined_product_recipe_form
+msgid "The quantities are for one unit of the combined product."
+msgstr "الكميات المذكورة لوحدة واحدة من المنتج المجمع."
+
+#. module: combined_product
+#: model:ir.model.constraint,message:combined_product.constraint_combined_product_recipe_line_qty_positive
+msgid "The quantity of a component must be positive."
+msgstr "يجب أن تكون كمية المكون أكبر من صفر."
+
+#. module: combined_product
+#. odoo-python
+#: code:addons/combined_product/models/combined_production.py:0
+msgid "The quantity of every component must be positive."
+msgstr "يجب أن تكون كمية كل مكون أكبر من صفر."
+
+#. module: combined_product
+#: model:ir.model.constraint,message:combined_product.constraint_combined_product_production_qty_positive
+msgid "The quantity to manufacture must be positive."
+msgstr "يجب أن تكون الكمية المراد تصنيعها أكبر من صفر."
+
+#. module: combined_product
+#. odoo-python
+#: code:addons/combined_product/models/combined_recipe.py:0
+msgid "The variant %(variant)s does not belong to the product %(product)s."
+msgstr "المتغير %(variant)s لا ينتمي إلى المنتج %(product)s."
+
+#. module: combined_product
+#: model_terms:ir.ui.view,arch_db:combined_product.view_combined_product_production_list
+msgid "Total"
+msgstr "الإجمالي"
+
+#. module: combined_product
+#: model:ir.model.fields,help:combined_product.field_combined_product_production__cost
+msgid ""
+"Total cost of the consumed components. Estimated until the order is done."
+msgstr "إجمالي تكلفة المكونات المستهلكة، وهي تقديرية حتى يتم التصنيع."
+
+#. module: combined_product
+#: model_terms:ir.ui.view,arch_db:combined_product.view_combined_product_production_form
+msgid "Unbuild"
+msgstr "فك التصنيع"
+
+#. module: combined_product
+#. odoo-python
+#: code:addons/combined_product/models/combined_production.py:0
+msgid ""
+"Unbuilt: the components were returned to stock and %(quantity)s %(unit)s of "
+"%(product)s removed."
+msgstr ""
+"تم فك التصنيع: أُرجعت المكونات إلى المخزون وخُصم %(quantity)s %(unit)s من "
+"%(product)s."
+
+#. module: combined_product
+#: model:ir.model.fields,field_description:combined_product.field_combined_product_production__product_uom_id
+#: model:ir.model.fields,field_description:combined_product.field_combined_product_production_line__product_uom_id
+#: model:ir.model.fields,field_description:combined_product.field_combined_product_recipe_line__product_uom_id
+msgid "Unit"
+msgstr "الوحدة"
+
+#. module: combined_product
+#: model:ir.model.fields,field_description:combined_product.field_combined_product_recipe__product_id
+msgid "Variant"
+msgstr "المتغير"
+
+#. module: combined_product
+#. odoo-python
+#: code:addons/combined_product/models/combined_production.py:0
+msgid ""
+"You cannot delete a manufacturing order that has moved stock. Unbuild it "
+"instead."
+msgstr "لا يمكنك حذف أمر تصنيع قام بتحريك المخزون، قم بفك التصنيع بدلاً من ذلك."
+
+#. module: combined_product
+#: model_terms:ir.ui.view,arch_db:combined_product.view_combined_product_recipe_form
+msgid "e.g. Gift Box"
+msgstr "مثال: علبة هدايا"

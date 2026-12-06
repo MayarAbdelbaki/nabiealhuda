@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Also inherited by the product variant form (product.product_normal_form_view) -->
+    <record id="product_template_form_view_combined" model="ir.ui.view">
+        <field name="name">product.template.form.combined.product</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/field[@name='company_id']" position="after">
+                <field name="is_combined_product" invisible="1"/>
+            </xpath>
+            <div name="button_box" position="inside">
+                <button name="action_combined_manufacture" type="object" class="oe_stat_button"
+                        icon="fa-cogs" invisible="not is_combined_product"
+                        groups="stock.group_stock_user">
+                    <div class="o_field_widget o_stat_info">
+                        <span class="o_stat_text">Manufacture</span>
+                    </div>
+                </button>
+                <button name="action_open_combined_recipes" type="object" class="oe_stat_button"
+                        icon="fa-cubes" invisible="not is_combined_product"
+                        groups="stock.group_stock_user">
+                    <field name="combined_recipe_count" string="Components" widget="statinfo"/>
+                </button>
+            </div>
+        </field>
+    </record>
+
+    <record id="action_combined_product_template" model="ir.actions.act_window">
+        <field name="name">Combined Products</field>
+        <field name="res_model">product.template</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="domain">[('is_combined_product', '=', True)]</field>
+        <field name="context">{'default_is_storable': True}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No combined product yet
+            </p>
+            <p>
+                A product becomes a combined product once you create a recipe for it in the Recipes menu.
+            </p>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_combined_product_recipe_user,combined.product.recipe user,model_combined_product_recipe,stock.group_stock_user,1,1,1,1
+access_combined_product_recipe_line_user,combined.product.recipe.line user,model_combined_product_recipe_line,stock.group_stock_user,1,1,1,1
+access_combined_product_production_user,combined.product.production user,model_combined_product_production,stock.group_stock_user,1,1,1,1
+access_combined_product_production_line_user,combined.product.production.line user,model_combined_product_production_line,stock.group_stock_user,1,1,1,1

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <menuitem id="menu_combined_product_root"
+              name="Combined Product"
+              web_icon="combined_product,static/description/icon.png"
+              groups="stock.group_stock_user"
+              sequence="46"/>
+
+    <menuitem id="menu_combined_product_production"
+              name="Manufacturing Orders"
+              parent="menu_combined_product_root"
+              action="action_combined_product_production"
+              sequence="10"/>
+
+    <menuitem id="menu_combined_product_template"
+              name="Combined Products"
+              parent="menu_combined_product_root"
+              action="action_combined_product_template"
+              sequence="20"/>
+
+    <menuitem id="menu_combined_product_recipe"
+              name="Recipes"
+              parent="menu_combined_product_root"
+              action="action_combined_product_recipe"
+              sequence="30"/>
+
+</odoo>
